@@ -1,0 +1,33 @@
+id: bug-hunt-001
+title: "Fix the Calculator Bug"
+language: python
+difficulty: easy
+time_limit_seconds: 300
+
+repo:
+  template_path: repo_template
+
+grading:
+  public_tests_cmd: "python -m pytest tests/test_calculator.py -v"
+  hidden_tests_cmd: "python -m pytest hidden_tests/test_calculator_hidden.py -v --tb=short"
+  lint_cmd: "python -m flake8 calculator.py --max-line-length=100"
+
+  scoring:
+    weights:
+      correctness: 1.0
+      style: 0.0
+
+constraints:
+  network: false
+  max_cpu_seconds: 60
+  max_memory_mb: 512
+
+artifacts:
+  include_globs:
+    - "**/*.py"
+    - "tests/**"
+  exclude_globs:
+    - "**/__pycache__/**"
+    - "**/*.pyc"
+    - "**/.pytest_cache/**"
+    - "**/.git/**"
